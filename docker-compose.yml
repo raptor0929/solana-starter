@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  solana-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: solana-dev-env
+    volumes:
+      # Mount current directory to /workspace for development
+      - .:/workspace
+      # Persist Solana config and keypairs
+      - solana-config:/root/.config/solana
+      # Persist Cargo registry for faster builds
+      - cargo-registry:/root/.cargo/registry
+      # Persist Anchor builds
+      - anchor-cache:/root/.anchor
+    ports:
+      # Solana test validator RPC
+      - "8899:8899"
+      # Solana test validator WebSocket
+      - "8900:8900"
+      # Solana test validator faucet
+      - "9900:9900"
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    command: /bin/bash
+
+volumes:
+  solana-config:
+  cargo-registry:
+  anchor-cache:
+
